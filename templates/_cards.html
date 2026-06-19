@@ -1,0 +1,25 @@
+{% if cards %}
+<div class="card-grid">
+  {% for card in cards %}
+  <article class="card-item">
+    <div class="card-body">
+      <h2>{{ card.name }}</h2>
+      <p class="mana-cost">{{ card.mana_cost or "" }}</p>
+      <p class="type-line">{{ card.type_line }}</p>
+      {% if card.oracle_text %}
+      <p class="oracle-text oracle-text-preview">{{ card.oracle_text }}</p>
+      {% endif %}
+      <p class="meta">
+        <span>{{ card.set_name or card.set }} #{{ card.collector_number or "?" }}</span>
+        {% if card.rarity %}<span class="rarity {{ card.rarity }}">{{ card.rarity }}</span>{% endif %}
+      </p>
+      {% if card.id %}
+      <a class="card-detail-link" href="{{ url_for('card_detail', card_id=card.id) }}">View card details</a>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% elif (query is defined and query) or (colors is defined and colors) %}
+<p class="empty-state">No cards found.</p>
+{% endif %}

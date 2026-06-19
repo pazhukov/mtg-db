@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MTG Card Browser{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="logo">MTG Card Browser</a>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('sets_list') }}">Sets</a>
+        <a href="{{ url_for('search_cards_page') }}">Search</a>
+        <a href="{{ url_for('top_expensive') }}">Top Expensive</a>
+        <a href="{{ url_for('deck_page') }}" class="deck-nav-link">Deck <span id="deck-nav-badge" class="deck-nav-badge" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/deck.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

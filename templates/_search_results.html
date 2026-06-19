@@ -1,0 +1,12 @@
+{% if query or colors %}
+<p class="result-count">
+  {{ total }} result{% if total != 1 %}s{% endif %}
+  {% if query %}in {{ search_type_label | lower }} for "{{ query }}"{% endif %}
+  {% if colors %}
+    {% if query %} with color identity {{ color_label }}{% else %}for color identity {{ color_label }}{% endif %}
+  {% endif %}
+</p>
+{% include "_pagination.html" %}
+{% include "_cards.html" %}
+{% include "_pagination.html" %}
+{% endif %}

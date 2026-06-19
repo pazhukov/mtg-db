@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Top {{ limit }} Expensive Cards — MTG Card Browser{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Top Expensive Cards</h1>
+  <p>Ranked by non-foil USD price from indexed Scryfall data.</p>
+</section>
+
+<div class="limit-toggle" role="group" aria-label="Number of cards to show">
+  {% for option in limit_options %}
+  <a
+    href="{{ url_for('top_expensive', limit=option) }}"
+    class="limit-toggle-btn{% if option == limit %} is-active{% endif %}"
+  >{{ option }}</a>
+  {% endfor %}
+</div>
+
+<p class="result-count">Showing top {{ total }} cards</p>
+
+<div class="top-table-wrap">
+  <table class="top-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Card</th>
+        <th>Set</th>
+        <th>Rarity</th>
+        <th>USD</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for card in cards %}
+      <tr>
+        <td class="rank">{{ loop.index }}</td>
+        <td>
+          <a href="{{ url_for('card_detail', card_id=card.id) }}" class="top-card-name">{{ card.name }}</a>
+          <div class="top-card-type">{{ card.type_line }}</div>
+        </td>
+        <td>
+          <a href="{{ url_for('set_cards', set_code=card.set) }}">{{ card.set_name or card.set }}</a>
+          <div class="top-card-meta">#{{ card.collector_number or "?" }}</div>
+        </td>
+        <td>
+          {% if card.rarity %}
+          <span class="rarity {{ card.rarity }}">{{ card.rarity }}</span>
+          {% endif %}
+        </td>
+        <td class="top-price">${{ card.prices.usd }}</td>
+        <td>
+          <a class="card-detail-link" href="{{ url_for('card_detail', card_id=card.id) }}">Details</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

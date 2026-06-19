@@ -1,0 +1,46 @@
+# Environment and secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Scryfall bulk data (large local files)
+default-cards*.json
+default-cards*.json.gz
+*.json.gz
+
+# Test / temp
+_test_*.py
+.pytest_cache/
+.coverage
+htmlcov/

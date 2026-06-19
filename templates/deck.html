@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Deck — MTG Card Browser{% endblock %}
+
+{% block content %}
+<section class="page-header deck-page-header">
+  <div>
+    <h1>Deck</h1>
+    <p id="deck-summary">Deck is empty</p>
+  </div>
+  <button type="button" id="deck-clear-btn" class="deck-clear-btn" disabled>Clear deck</button>
+</section>
+
+<div class="deck-layout" id="deck-page">
+  <section class="detail-panel deck-list-panel">
+    <h2 class="detail-panel-title">Cards</h2>
+    <ul id="deck-card-list" class="deck-card-list"></ul>
+    <p id="deck-empty" class="empty-state">Deck is empty. Add cards from a card detail page.</p>
+  </section>
+
+  <div class="deck-sidebar">
+    <section class="detail-panel detail-panel-prices">
+      <h2 class="detail-panel-title">Total price (USD)</h2>
+      <p id="deck-total-price" class="deck-total-price">$0.00</p>
+      <p id="deck-price-note" class="price-note" hidden></p>
+      <p class="price-note">Non-foil USD prices from indexed Scryfall data.</p>
+    </section>
+
+    <section class="detail-panel detail-panel-legality">
+      <h2 class="detail-panel-title">Deck legality</h2>
+      <p class="deck-panel-note">A format is legal only if every card in the deck is legal in that format.</p>
+      <div id="deck-legality" class="legality-grid"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}

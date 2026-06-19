@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Search Cards — MTG Card Browser{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Search Cards</h1>
+  <p>Search by name or oracle text, with optional color identity filter.</p>
+</section>
+
+<form class="search-form search-form-stacked" method="get" action="{{ url_for('search_cards_page') }}">
+  {% include "_search_filters.html" %}
+</form>
+
+{% include "_search_results.html" %}
+{% endblock %}

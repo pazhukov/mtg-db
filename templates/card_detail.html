@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}{{ card.name }} — MTG Card Browser{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="breadcrumb">
+    {% if back_url and back_label %}
+    <a href="{{ back_url }}">{{ back_label }}</a> /
+    {% endif %}
+    Card details
+  </p>
+  <h1>{{ card.name }}</h1>
+  <p>{{ card.set_name or card.set }} #{{ card.collector_number or "?" }}</p>
+</section>
+
+<div class="card-detail">
+  {% set image = card | card_image %}
+  {% if image %}
+  <div class="card-detail-image">
+    <img src="{{ image }}" alt="{{ card.name }}">
+  </div>
+  {% endif %}
+
+  <div class="card-detail-info">
+    <p class="mana-cost">{{ card.mana_cost or "" }}</p>
+    <p class="type-line">{{ card.type_line }}</p>
+
+    {% if card.oracle_text %}
+    <div class="detail-block">
+      <h2>Oracle text</h2>
+      <p class="oracle-text">{{ card.oracle_text }}</p>
+    </div>
+    {% endif %}
+
+    {% if card.power is not none or card.toughness is not none %}
+    <div class="detail-block">
+      <h2>Power / Toughness</h2>
+      <p>{{ card.power or "?" }} / {{ card.toughness or "?" }}</p>
+    </div>
+    {% endif %}
+
+    {% if card.loyalty is not none %}
+    <div class="detail-block">
+      <h2>Loyalty</h2>
+      <p>{{ card.loyalty }}</p>
+    </div>
+    {% endif %}
+
+    <div class="detail-block">
+      <h2>Details</h2>
+      <dl class="detail-list">
+        {% if card.set %}<div><dt>Set</dt><dd><a href="{{ url_for('set_cards', set_code=card.set) }}">{{ card.set_name or card.set }} ({{ card.set }})</a></dd></div>{% endif %}
+        {% if card.collector_number %}<div><dt>Collector #</dt><dd>{{ card.collector_number }}</dd></div>{% endif %}
+        {% if card.rarity %}<div><dt>Rarity</dt><dd class="rarity {{ card.rarity }}">{{ card.rarity }}</dd></div>{% endif %}
+        {% if card.artist %}<div><dt>Artist</dt><dd>{{ card.artist }}</dd></div>{% endif %}
+        {% if card.layout %}<div><dt>Layout</dt><dd>{{ card.layout }}</dd></div>{% endif %}
+        {% if card.cmc is not none %}<div><dt>CMC</dt><dd>{{ card.cmc }}</dd></div>{% endif %}
+        {% if card.colors %}<div><dt>Colors</dt><dd>{{ card.colors | join(", ") }}</dd></div>{% endif %}
+        {% if card.color_identity %}<div><dt>Color identity</dt><dd>{{ card.color_identity | join(", ") or "Colorless" }}</dd></div>{% endif %}
+        {% if card.keywords %}<div><dt>Keywords</dt><dd>{{ card.keywords | join(", ") }}</dd></div>{% endif %}
+        {% if card.released_at %}<div><dt>Released</dt><dd>{{ card.released_at }}</dd></div>{% endif %}
+        {% if card.lang %}<div><dt>Language</dt><dd>{{ card.lang }}</dd></div>{% endif %}
+        {% if card.last_loaded_at %}<div><dt>Last loaded</dt><dd>{{ card.last_loaded_at | format_datetime }}</dd></div>{% endif %}
+      </dl>
+    </div>
+
+    {% if card.flavor_text %}
+    <div class="detail-block">
+      <h2>Flavor text</h2>
+      <p class="flavor-text">{{ card.flavor_text }}</p>
+    </div>
+    {% endif %}
+
+    {% if card.card_faces and card.is_multiface %}
+    <div class="detail-block">
+      <h2>Card faces</h2>
+      {% for face in card.card_faces %}
+      <div class="face-block">
+        <h3>{{ face.name }}</h3>
+        {% if face.mana_cost %}<p class="mana-cost">{{ face.mana_cost }}</p>{% endif %}
+        {% if face.type_line %}<p class="type-line">{{ face.type_line }}</p>{% endif %}
+        {% if face.oracle_text %}<p class="oracle-text">{{ face.oracle_text }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if card.adventure %}
+    <div class="detail-block">
+      <h2>Adventure</h2>
+      <h3>{{ card.adventure.name }}</h3>
+      {% if card.adventure.mana_cost %}<p class="mana-cost">{{ card.adventure.mana_cost }}</p>{% endif %}
+      {% if card.adventure.type_line %}<p class="type-line">{{ card.adventure.type_line }}</p>{% endif %}
+      {% if card.adventure.oracle_text %}<p class="oracle-text">{{ card.adventure.oracle_text }}</p>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if card.scryfall_uri %}
+    <p><a class="external-link" href="{{ card.scryfall_uri }}" target="_blank" rel="noopener">View on Scryfall</a></p>
+    {% endif %}
+
+    <section class="detail-panel detail-panel-deck" id="add-to-deck">
+      <h2 class="detail-panel-title">Add to deck</h2>
+      <div class="add-to-deck-form">
+        <label for="deck-count">Count</label>
+        <input type="number" id="deck-count" min="1" max="99" value="1">
+        <button type="button" id="deck-add-btn">Add to deck</button>
+      </div>
+      <p class="deck-add-msg" id="deck-add-msg" hidden></p>
+    </section>
+  </div>
+</div>
+
+<script type="application/json" id="deck-card-data">{{ {
+  "id": card.id,
+  "name": card.name,
+  "legalities": card.legalities or {},
+  "prices": card.prices or {}
+} | tojson }}</script>
+
+{% if card.prices or card.legalities %}
+<div class="card-detail-extras">
+  {% if card.prices %}
+  <section class="detail-panel detail-panel-prices">
+    <h2 class="detail-panel-title">Prices</h2>
+    <div class="price-rows">
+      <div class="price-row">
+        <span class="price-row-label">USD</span>
+        <div class="price-row-values">
+          {% if card.prices.usd %}
+          <span class="price-chip"><span class="price-chip-type">Normal</span> ${{ card.prices.usd }}</span>
+          {% endif %}
+          {% if card.prices.usd_foil %}
+          <span class="price-chip"><span class="price-chip-type">Foil</span> ${{ card.prices.usd_foil }}</span>
+          {% endif %}
+          {% if card.prices.usd_etched %}
+          <span class="price-chip"><span class="price-chip-type">Etched</span> ${{ card.prices.usd_etched }}</span>
+          {% endif %}
+          {% if not card.prices.usd and not card.prices.usd_foil and not card.prices.usd_etched %}
+          <span class="price-empty">—</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="price-row">
+        <span class="price-row-label">EUR</span>
+        <div class="price-row-values">
+          {% if card.prices.eur %}
+          <span class="price-chip"><span class="price-chip-type">Normal</span> €{{ card.prices.eur }}</span>
+          {% endif %}
+          {% if card.prices.eur_foil %}
+          <span class="price-chip"><span class="price-chip-type">Foil</span> €{{ card.prices.eur_foil }}</span>
+          {% endif %}
+          {% if not card.prices.eur and not card.prices.eur_foil %}
+          <span class="price-empty">—</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="price-row">
+        <span class="price-row-label">TIX</span>
+        <div class="price-row-values">
+          {% if card.prices.tix %}
+          <span class="price-chip price-chip-single">{{ card.prices.tix }}</span>
+          {% else %}
+          <span class="price-empty">—</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <p class="price-note">Prices from Scryfall bulk data (may not be real-time).</p>
+  </section>
+  {% endif %}
+
+  {% if card.legalities %}
+  <section class="detail-panel detail-panel-legality">
+    <h2 class="detail-panel-title">Legality</h2>
+    <div class="legality-grid">
+      {% for format, status in card.legalities | dictsort %}
+      <div class="legality-item">
+        <span class="legality-format">{{ format | replace("_", " ") | title }}</span>
+        <span class="legality-status legality-{{ status }}">{{ status | replace("_", " ") | title }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

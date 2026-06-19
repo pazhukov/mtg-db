@@ -1,0 +1,35 @@
+<div class="search-type-toggle" role="group" aria-label="Search field">
+  {% for type_key, (_, type_label) in search_types.items() %}
+  <label class="search-type-option">
+    <input type="radio" name="type" value="{{ type_key }}"{% if search_type == type_key %} checked{% endif %}>
+    <span>{{ type_label }}</span>
+  </label>
+  {% endfor %}
+</div>
+
+<div class="search-form-row">
+  <input
+    type="search"
+    name="q"
+    value="{{ query }}"
+    placeholder="{% if search_type == 'oracle' %}e.g. draw a card{% else %}e.g. Shock{% endif %}"
+    autofocus
+  >
+  <button type="submit">Search</button>
+</div>
+
+<div class="search-form-filters">
+  <span class="filter-label">Color identity (optional)</span>
+  <div class="color-picker" role="group" aria-label="Color identity filter">
+    {% for color in mgt_colors %}
+    <label class="color-btn color-{{ color | lower }}">
+      <input type="checkbox" name="colors" value="{{ color }}"{% if color in colors %} checked{% endif %}>
+      <span>{{ color }}</span>
+    </label>
+    {% endfor %}
+    <label class="color-btn color-c">
+      <input type="checkbox" name="colors" value="{{ colorless_code }}"{% if colorless_code in colors %} checked{% endif %}>
+      <span>C</span>
+    </label>
+  </div>
+</div>

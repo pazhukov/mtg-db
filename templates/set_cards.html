@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ set_name }} ({{ set_code }}) — MTG Card Browser{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="breadcrumb"><a href="{{ url_for('sets_list') }}">Sets</a> / {{ set_code }}</p>
+  <h1>{{ set_name }}</h1>
+  <p>{{ total }} cards</p>
+</section>
+
+{% set pagination_args = {'set_code': set_code} %}
+{% include "_pagination.html" %}
+{% include "_cards.html" %}
+{% set pagination_args = {'set_code': set_code} %}
+{% include "_pagination.html" %}
+{% endblock %}

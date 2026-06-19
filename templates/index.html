@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Home — MTG Card Browser{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Browse Magic Cards</h1>
+  <p>Search and explore your Scryfall card collection indexed in Elasticsearch.</p>
+</section>
+
+<div class="option-grid">
+  <a href="{{ url_for('sets_list') }}" class="option-card">
+    <h2>Sets</h2>
+    <p>Browse all sets and view cards sorted by collector number.</p>
+  </a>
+
+  <a href="{{ url_for('search_cards_page') }}" class="option-card">
+    <h2>Search Cards</h2>
+    <p>Search by name or oracle text, with optional color identity filter.</p>
+  </a>
+
+  <a href="{{ url_for('top_expensive') }}" class="option-card">
+    <h2>Top Expensive</h2>
+    <p>See the most valuable cards by non-foil USD price (100–1000).</p>
+  </a>
+
+  <a href="{{ url_for('deck_page') }}" class="option-card">
+    <h2>Deck</h2>
+    <p>Build a deck with legality and price totals (saved in your browser).</p>
+  </a>
+</div>
+{% endblock %}
